@@ -100,6 +100,8 @@ export class DragOperation<T extends Draggable, U extends Droppable>
   @reactive
   public accessor canceled = false;
 
+  public dropAnimationSkipped = false;
+
   /** The event that initiated the drag operation */
   @reactive
   public accessor activatorEvent: Event | null = null;
@@ -216,6 +218,7 @@ export class DragOperation<T extends Draggable, U extends Droppable>
       this.position.reset({x: 0, y: 0});
       this.#transform = {x: 0, y: 0};
       this.modifiers = [];
+      this.dropAnimationSkipped = false;
     });
   }
 }

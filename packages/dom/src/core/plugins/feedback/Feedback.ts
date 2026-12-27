@@ -623,7 +623,7 @@ export class Feedback extends Plugin<DragDropManager, FeedbackOptions> {
           }
 
           const animate = () => {
-            if (disposed) return;
+            if (disposed || dragOperation.dropAnimationSkipped) return;
             return runDropAnimation({
               source,
               element,
